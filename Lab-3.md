@@ -59,7 +59,64 @@ examAnxiety$Sex: Female
 ----------------------------------------------------------------- 
 examAnxiety$Sex: Male
 [1] 56.69231
+
+
+> mean(examAnxiety$Exam.Score[examAnxiety$Sex=="Male"])
+[1] 56.69231
+> mean(examAnxiety$Exam.Score[examAnxiety$Sex=="Female"])
+[1] 56.45098
+
 ```
+## missing data
+### let's remove some data to simulate missing data case
+```
+> examAnxiety$Exam.Score[c(1,4,5)] <- NA
+
+> mean (examAnxiety$Exam.Score)
+[1] NA
+```
+### now, we can workaround by..using na.rm argument
+```
+> mean (examAnxiety$Exam.Score,na.rm = TRUE)
+[1] 56.67
+```
+
+## introduction to the "apply" function - running functions across multiple columns/rows of data!
+```
+apply(examAnxiety[,-c(1,5)],2, median) # apply(dataframe, row(1)/column(2), function)
+
+> apply(examAnxiety[,-c(1,5)],2, median)
+Study.Hours  Exam.Score     Anxiety 
+     15.000      60.000      79.044 
+```
+or 
+```
+> apply(examAnxiety[-c(1,5)],2, median)
+
+> apply(examAnxiety[-c(1,5)],2, median) # apply(dataframe, row(1)/column(2), function)
+Study.Hours  Exam.Score     Anxiety 
+     15.000      60.000      79.044 
+```
+
+similarly
+```
+> summary(examAnxiety[-c(1,5)])
+  Study.Hours      Exam.Score        Anxiety      
+ Min.   : 0.00   Min.   :  2.00   Min.   : 0.056  
+ 1st Qu.: 8.00   1st Qu.: 40.00   1st Qu.:69.775  
+ Median :15.00   Median : 60.00   Median :79.044  
+ Mean   :19.85   Mean   : 56.57   Mean   :74.344  
+ 3rd Qu.:23.50   3rd Qu.: 80.00   3rd Qu.:84.686  
+ Max.   :98.00   Max.   :100.00   Max.   :97.582  
+```
+
+## basic scatterplots and histograms in R
+```
+hist(examAnxiety$Study.Hours)
+
+plot(examAnxiety$Study.Hours,examAnxiety$Study.Hours)
+```
+
 
 
 
