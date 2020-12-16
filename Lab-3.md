@@ -53,6 +53,15 @@ also... IQR
 ## Running commands by groups - introduction to the "by" function
 ## (variable of interest, group you want to split "by", function)
 ```
+> by(examAnxiety$Exam.Score, examAnxiety$Sex, mean)
+examAnxiety$Sex: Female
+[1] 56.45098
+----------------------------------------------------------------- 
+examAnxiety$Sex: Male
+[1] 56.69231
+```
+
+
 
 
 
